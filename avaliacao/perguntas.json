@@ -1,0 +1,20 @@
+[
+  {"pergunta": "Quem aprova um pedido de 30 mil reais?", "esperado": "politica-de-compras#1"},
+  {"pergunta": "Quantas cotações eu preciso apresentar?", "esperado": "politica-de-compras#2"},
+  {"pergunta": "A máquina vai parar, posso comprar com urgência?", "esperado": "politica-de-compras#3"},
+  {"pergunta": "Posso dividir a compra em dois pedidos menores?", "esperado": "politica-de-compras#4"},
+  {"pergunta": "Até que horas o almoxarifado recebe carga?", "esperado": "recebimento-de-mercadorias#1"},
+  {"pergunta": "Registro a quantidade da nota ou a que chegou?", "esperado": "recebimento-de-mercadorias#2"},
+  {"pergunta": "O fornecedor entregou só metade, e o saldo?", "esperado": "recebimento-de-mercadorias#3"},
+  {"pergunta": "Chegou material sem pedido, devo recusar?", "esperado": "recebimento-de-mercadorias#4"},
+  {"pergunta": "Qual diferença de preço é tolerada?", "esperado": "divergencias-de-nota-fiscal#1"},
+  {"pergunta": "Quanto tempo o comprador tem para resolver nota bloqueada?", "esperado": "divergencias-de-nota-fiscal#2"},
+  {"pergunta": "Carta de correção serve para arrumar o valor?", "esperado": "divergencias-de-nota-fiscal#3"},
+  {"pergunta": "Quem pode liberar uma nota manualmente?", "esperado": "divergencias-de-nota-fiscal#4"},
+  {"pergunta": "Quais documentos o novo fornecedor manda?", "esperado": "cadastro-de-fornecedores#1"},
+  {"pergunta": "Fornecedor pediu para trocar a conta do banco", "esperado": "cadastro-de-fornecedores#3"},
+  {"pergunta": "O que acontece com fornecedor mal avaliado?", "esperado": "cadastro-de-fornecedores#4"},
+  {"pergunta": "O que são CBS e IBS?", "esperado": "reforma-tributaria#1"},
+  {"pergunta": "Qual a alíquota de teste em 2026?", "esperado": "reforma-tributaria#2"},
+  {"pergunta": "Quando o ICMS acaba?", "esperado": "reforma-tributaria#3"}
+]

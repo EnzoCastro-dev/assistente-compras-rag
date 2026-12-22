@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente de Compras</title>
+<style>
+  :root { --tinta:#1c2b2a; --suave:#5b6b69; --linha:#d5dfdc; --verde:#0b6b5d; --fundo:#f3f6f5; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--fundo); color:var(--tinta); font:16px/1.55 system-ui,sans-serif }
+  main { max-width:760px; margin:0 auto; padding:48px 20px }
+  h1 { margin:0 0 6px; font-size:30px; letter-spacing:-.02em }
+  p { margin:0 0 24px; color:var(--suave) }
+  form { display:flex; flex-wrap:wrap; gap:8px }
+  input { flex:1 1 280px; padding:12px 14px; border:1px solid var(--linha); border-radius:8px; font:inherit; background:#fff }
+  button { padding:12px 18px; border:1px solid var(--verde); border-radius:8px; font:inherit; font-weight:600; cursor:pointer; background:var(--verde); color:#fff }
+  button[value=buscar] { background:#fff; color:var(--verde) }
+  button:disabled { opacity:.55; cursor:wait }
+  :focus-visible { outline:3px solid #7cc4b8; outline-offset:2px }
+  #saida { margin-top:28px }
+  article { padding:18px 0; border-top:1px solid var(--linha) }
+  h2 { margin:0 0 4px; font-size:17px }
+  .texto { white-space:pre-wrap }
+  code { color:var(--verde); font-size:13px }
+</style>
+</head>
+<body>
+<main>
+  <h1>Assistente de Compras</h1>
+  <p>Pergunte sobre políticas, recebimento, notas fiscais e fornecedores da Aurora Indústria, uma empresa fictícia.</p>
+  <form>
+    <input name="pergunta" aria-label="Pergunta" required minlength="3" maxlength="1000" value="Qual diferença de preço é tolerada na nota?">
+    <button value="perguntar">Perguntar</button>
+    <button value="buscar">Só buscar trechos</button>
+  </form>
+  <section id="saida" aria-live="polite"></section>
+</main>
+<script>
+const form = document.querySelector('form'), saida = document.querySelector('#saida');
+// textContent em tudo: a resposta do modelo nunca é tratada como HTML.
+function bloco(titulo, texto, rodape) {
+  const a = document.createElement('article');
+  for (const [tag, valor, classe] of [['h2', titulo], ['div', texto, 'texto'], ['code', rodape]]) {
+    if (!valor) continue;
+    const e = document.createElement(tag); e.textContent = valor; if (classe) e.className = classe; a.append(e);
+  }
+  return a;
+}
+form.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const rota = evento.submitter?.value ?? 'perguntar';
+  const botoes = form.querySelectorAll('button');
+  botoes.forEach(b => b.disabled = true);
+  saida.replaceChildren(bloco('', 'Consultando...'));
+  try {
+    const r = await fetch('/' + rota, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ pergunta: form.pergunta.value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : 'Confira a pergunta e tente de novo.');
+    if (rota === 'buscar') saida.replaceChildren(...(d.length ? d.map(t => bloco(t.secao, t.texto, t.id)) : [bloco('', 'Nenhum trecho encontrado.')]));
+    else saida.replaceChildren(bloco('Resposta', d.texto, d.fontes.length ? 'Fontes: ' + d.fontes.join(', ') : 'Sem fontes citadas'));
+  } catch (e) { saida.replaceChildren(bloco('Não foi possível responder', e.message)); }
+  finally { botoes.forEach(b => b.disabled = false); }
+});
+</script>
+</body>
+</html>
